@@ -3,6 +3,7 @@ export class PushNotificationManager {
   private bellBtn: HTMLElement | null = null;
   private swRegistration: ServiceWorkerRegistration | null = null;
   private isSubscribing: boolean = false;
+  private readonly confirmedKey: string = "push_confirmed_v38";
 
   constructor(serverUrl: string = "https://sweet-dreams-f8nc.onrender.com") {
     this.serverUrl = serverUrl;
@@ -25,15 +26,11 @@ export class PushNotificationManager {
     try {
       this.swRegistration = await navigator.serviceWorker.ready;
       const subscription = await this.swRegistration.pushManager.getSubscription();
+      const isConfirmed = localStorage.getItem(this.confirmedKey) === "1";
 
-      if (subscription) {
+      if (subscription && isConfirmed) {
         this.bellBtn.style.display = "none";
-        this.syncSubscription(subscription);
-        return;
-      }
-
-      if (Notification.permission === "denied") {
-        this.bellBtn.style.display = "none";
+        void this.syncSubscription(subscription);
         return;
       }
 
@@ -63,6 +60,13 @@ export class PushNotificationManager {
     this.isSubscribing = true;
 
     try {
+      if (Notification.permission === "denied") {
+        alert(
+          "Уведомления заблокированы в настройках браузера или телефона. Разрешите их в настройках сайта и нажмите кнопку снова."
+        );
+        return;
+      }
+
       const permission =
         Notification.permission === "granted"
           ? "granted"
@@ -71,6 +75,12 @@ export class PushNotificationManager {
       if (permission !== "granted") {
         alert("Разрешение на отправку уведомлений не было предоставлено.");
         return;
+      }
+
+      const existingSubscription =
+        await this.swRegistration.pushManager.getSubscription();
+      if (existingSubscription) {
+        await existingSubscription.unsubscribe().catch(() => {});
       }
 
       const keyResponse = await fetch(`${this.serverUrl}/vapid-public-key`);
@@ -95,6 +105,8 @@ export class PushNotificationManager {
       if (!saveResponse.ok) {
         throw new Error("Не удалось сохранить подписку на сервере");
       }
+
+      localStorage.setItem(this.confirmedKey, "1");
 
       this.bellBtn.innerHTML = "✅";
       this.bellBtn.style.background = "linear-gradient(135deg, #4caf50, #43a047)";
