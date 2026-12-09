@@ -5,6 +5,7 @@ import { NostalgiaEngine } from "./services/NostalgiaEngine";
 import { NostalgiaWidget } from "./components/NostalgiaWidget";
 import { LoveCounterWidget } from "./components/LoveCounterWidget";
 import { PhotoUploader } from "./services/PhotoUploader";
+import { PushNotificationManager } from "./services/PushNotificationManager";
 import { Place } from "./models/Place";
 
 export class MemoriesApp {
@@ -15,6 +16,7 @@ export class MemoriesApp {
   private nostalgiaWidget: NostalgiaWidget;
   private loveCounter: LoveCounterWidget;
   private uploader: PhotoUploader;
+  private pushManager: PushNotificationManager;
   private isUrlActionHandled: boolean = false;
 
   constructor() {
@@ -30,6 +32,7 @@ export class MemoriesApp {
     this.nostalgiaWidget = new NostalgiaWidget();
     this.loveCounter = new LoveCounterWidget();
     this.uploader = new PhotoUploader(this.mapService, this.repository);
+    this.pushManager = new PushNotificationManager();
   }
 
   async start(): Promise<void> {
@@ -65,6 +68,7 @@ export class MemoriesApp {
     this.repository.initRealtimeSync();
     this.syncWithServer();
     this.registerServiceWorker();
+    void this.pushManager.init();
   }
 
   private registerServiceWorker(): void {
