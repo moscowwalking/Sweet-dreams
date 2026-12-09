@@ -1,9 +1,8 @@
 export class PushNotificationManager {
   private serverUrl: string;
   private bellBtn: HTMLElement | null = null;
-  private swRegistration: ServiceWorkerRegistration | null = null;
+  private mobileBellBtn: HTMLElement | null = null;
   private isSubscribing: boolean = false;
-  private readonly confirmedKey: string = "push_confirmed_v38";
 
   constructor(serverUrl: string = "https://sweet-dreams-f8nc.onrender.com") {
     this.serverUrl = serverUrl;
@@ -11,58 +10,53 @@ export class PushNotificationManager {
 
   async init(): Promise<void> {
     this.bellBtn = document.getElementById("notificationBellBtn");
-    if (!this.bellBtn) return;
+    this.mobileBellBtn = document.getElementById("mobileNotificationBtn");
 
-    if (
-      typeof window === "undefined" ||
-      !("serviceWorker" in navigator) ||
-      !("PushManager" in window) ||
-      !("Notification" in window)
-    ) {
-      this.bellBtn.style.display = "none";
-      return;
+    const onClick = () => {
+      void this.subscribe();
+    };
+
+    if (this.bellBtn) {
+      this.bellBtn.style.display = "flex";
+      this.bellBtn.addEventListener("click", onClick);
     }
 
-    try {
-      this.swRegistration = await navigator.serviceWorker.ready;
-      const subscription = await this.swRegistration.pushManager.getSubscription();
-      const isConfirmed = localStorage.getItem(this.confirmedKey) === "1";
-
-      if (subscription && isConfirmed) {
-        this.bellBtn.style.display = "none";
-        void this.syncSubscription(subscription);
-        return;
-      }
-
-      this.bellBtn.style.display = "flex";
-      this.bellBtn.addEventListener("click", () => {
-        void this.subscribe();
-      });
-    } catch (err) {
-      console.warn("PushNotificationManager init error:", err);
+    if (this.mobileBellBtn) {
+      this.mobileBellBtn.addEventListener("click", onClick);
     }
   }
 
-  private async syncSubscription(subscription: PushSubscription): Promise<void> {
-    try {
-      await fetch(`${this.serverUrl}/subscribe`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subscription }),
-      });
-    } catch (err) {
-      console.warn("Push subscription sync failed:", err);
+  private setButtonsIcon(icon: string): void {
+    if (this.bellBtn) {
+      this.bellBtn.innerHTML = icon;
+    }
+    const mobileIcon = this.mobileBellBtn?.querySelector(".bottom-bar-icon");
+    if (mobileIcon) {
+      mobileIcon.textContent = icon;
     }
   }
 
   private async subscribe(): Promise<void> {
-    if (this.isSubscribing || !this.swRegistration || !this.bellBtn) return;
+    if (this.isSubscribing) return;
     this.isSubscribing = true;
+    this.setButtonsIcon("⏳");
 
     try {
+      if (
+        typeof window === "undefined" ||
+        !("serviceWorker" in navigator) ||
+        !("PushManager" in window) ||
+        !("Notification" in window)
+      ) {
+        alert(
+          "Push-уведомления не поддерживаются в этом режиме. На iPhone откройте сайт через иконку на экране «Домой»."
+        );
+        return;
+      }
+
       if (Notification.permission === "denied") {
         alert(
-          "Уведомления заблокированы в настройках браузера или телефона. Разрешите их в настройках сайта и нажмите кнопку снова."
+          "Уведомления заблокированы в настройках браузера или телефона. Разрешите их в настройках и нажмите кнопку снова."
         );
         return;
       }
@@ -77,8 +71,8 @@ export class PushNotificationManager {
         return;
       }
 
-      const existingSubscription =
-        await this.swRegistration.pushManager.getSubscription();
+      const registration = await navigator.serviceWorker.ready;
+      const existingSubscription = await registration.pushManager.getSubscription();
       if (existingSubscription) {
         await existingSubscription.unsubscribe().catch(() => {});
       }
@@ -91,7 +85,7 @@ export class PushNotificationManager {
       const keyData = await keyResponse.json();
       const applicationServerKey = this.urlBase64ToUint8Array(keyData.publicKey);
 
-      const subscription = await this.swRegistration.pushManager.subscribe({
+      const subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: applicationServerKey.buffer as ArrayBuffer,
       });
@@ -106,28 +100,17 @@ export class PushNotificationManager {
         throw new Error("Не удалось сохранить подписку на сервере");
       }
 
-      localStorage.setItem(this.confirmedKey, "1");
-
-      this.bellBtn.innerHTML = "✅";
-      this.bellBtn.style.background = "linear-gradient(135deg, #4caf50, #43a047)";
-      this.bellBtn.style.color = "#fff";
-
+      this.setButtonsIcon("✅");
+      alert("Уведомления успешно подключены!");
       setTimeout(() => {
-        if (!this.bellBtn) return;
-        this.bellBtn.style.transition = "opacity 0.4s ease, transform 0.4s ease";
-        this.bellBtn.style.opacity = "0";
-        this.bellBtn.style.transform = "scale(0.3)";
-        setTimeout(() => {
-          if (this.bellBtn) {
-            this.bellBtn.style.display = "none";
-          }
-        }, 400);
-      }, 1000);
+        this.setButtonsIcon("🔔");
+      }, 2000);
     } catch (err: any) {
       console.error("Push subscribe error:", err);
       alert("Не удалось включить уведомления: " + (err?.message || err));
     } finally {
       this.isSubscribing = false;
+      this.setButtonsIcon("🔔");
     }
   }
 
