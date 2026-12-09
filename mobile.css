@@ -533,7 +533,7 @@ textarea {
       opacity 0.15s ease !important;
     -webkit-tap-highlight-color: transparent !important;
     touch-action: manipulation !important;
-    min-width: 44px !important;
+    min-width: 52px !important;
   }
 
   .bottom-bar-item:active {
