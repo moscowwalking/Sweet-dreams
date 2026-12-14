@@ -1441,8 +1441,23 @@
       }
 
       const UNLOCK_AT = new Date("2027-01-01T00:00:00+03:00").getTime();
-      const IS_PREVIEW =
-        new URLSearchParams(window.location.search).get("preview") === "2026";
+      const URL_PARAMS = new URLSearchParams(window.location.search);
+      const IS_PREVIEW = URL_PARAMS.get("preview") === "2026";
+      const TEST_DATE_RAW = URL_PARAMS.get("testDate");
+      const PAGE_OPENED_AT = Date.now();
+
+      function getNowMs() {
+        if (TEST_DATE_RAW) {
+          const normalized = /^\d{4}-\d{2}-\d{2}$/.test(TEST_DATE_RAW)
+            ? `${TEST_DATE_RAW}T00:00:00+03:00`
+            : TEST_DATE_RAW;
+          const base = new Date(normalized).getTime();
+          if (!isNaN(base)) {
+            return base + (Date.now() - PAGE_OPENED_AT);
+          }
+        }
+        return Date.now();
+      }
 
       function showLockScreen() {
         const lockScreen = document.getElementById("lockScreen");
@@ -1451,9 +1466,12 @@
         lockScreen.classList.add("visible");
 
         const updateCountdown = () => {
-          const diff = Math.max(0, UNLOCK_AT - Date.now());
+          const diff = Math.max(0, UNLOCK_AT - getNowMs());
           if (diff === 0) {
-            window.location.reload();
+            lockScreen.classList.remove("visible");
+            loadingState.style.display = "flex";
+            clearInterval(timerId);
+            void startWrapped();
             return;
           }
           const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -1467,16 +1485,11 @@
           document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
         };
 
+        const timerId = setInterval(updateCountdown, 1000);
         updateCountdown();
-        setInterval(updateCountdown, 1000);
       }
 
-      async function bootstrap() {
-        initSnow();
-        if (Date.now() < UNLOCK_AT && !IS_PREVIEW) {
-          showLockScreen();
-          return;
-        }
+      async function startWrapped() {
         const places = await loadPlaces();
         const slidesData = buildSlidesData(places);
 
@@ -1619,6 +1632,15 @@
         loadingState.style.display = "none";
         lastTick = performance.now();
         requestAnimationFrame(tick);
+      }
+
+      async function bootstrap() {
+        initSnow();
+        if (getNowMs() < UNLOCK_AT && !IS_PREVIEW) {
+          showLockScreen();
+          return;
+        }
+        await startWrapped();
       }
 
       bootstrap().catch((err) => {
