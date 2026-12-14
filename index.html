@@ -231,7 +231,7 @@
             Фото сквозь время и на всю жизнь...
           </div>
         </div>
-        <div class="button-wrapper" id="wrappedWrapper" style="display: none">
+        <div class="button-wrapper" id="wrappedWrapper">
           <a
             href="wrapped.html"
             id="wrappedButton"
@@ -353,33 +353,16 @@
     <script src="script.js"></script>
     <script>
       (function () {
-        const unlockAt = new Date("2027-01-01T00:00:00+03:00").getTime();
         const params = new URLSearchParams(window.location.search);
         const isPreview = params.get("preview") === "2026";
         const testDateRaw = params.get("testDate");
-
-        let nowMs = Date.now();
-        if (testDateRaw) {
-          const normalized = /^\d{4}-\d{2}-\d{2}$/.test(testDateRaw)
-            ? `${testDateRaw}T00:00:00+03:00`
-            : testDateRaw;
-          const parsed = new Date(normalized).getTime();
-          if (!isNaN(parsed)) nowMs = parsed;
-        }
-
-        const wrapper = document.getElementById("wrappedWrapper");
         const btn = document.getElementById("wrappedButton");
-        if (!wrapper) return;
+        if (!btn) return;
 
-        if (nowMs >= unlockAt || isPreview) {
-          wrapper.style.display = "flex";
-          if (btn) {
-            if (testDateRaw) {
-              btn.href = `wrapped.html?testDate=${encodeURIComponent(testDateRaw)}`;
-            } else if (isPreview) {
-              btn.href = "wrapped.html?preview=2026";
-            }
-          }
+        if (testDateRaw) {
+          btn.href = `wrapped.html?testDate=${encodeURIComponent(testDateRaw)}`;
+        } else if (isPreview) {
+          btn.href = "wrapped.html?preview=2026";
         }
       })();
     </script>
