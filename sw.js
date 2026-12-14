@@ -1,5 +1,5 @@
-// sw.js - Service Worker для Sweet-dreams (v41 - Map Tile Cache & Mobile Optimization)
-const STATIC_CACHE = "sweet-dreams-static-v41";
+// sw.js - Service Worker для Sweet-dreams (v42 - Map Tile Cache & Mobile Optimization)
+const STATIC_CACHE = "sweet-dreams-static-v42";
 const PHOTO_CACHE = "sweet-dreams-photos-v33";
 const TILE_CACHE = "sweet-dreams-tiles-v1";
 const MAX_CACHED_TILES = 800;
@@ -11,6 +11,7 @@ const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./memories.html",
+  "./wrapped.html",
   "./style.css",
   "./mobile.css",
   "./memories.css",

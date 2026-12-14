@@ -40,6 +40,25 @@
       box-shadow: 0 0 20px rgba(255, 182, 193, 0.8);
     }
 
+    #wrappedButton {
+      background: linear-gradient(135deg, #6b1457, #ff5c8d, #ffb347);
+      color: white;
+      font-size: 1.05em;
+      font-weight: 700;
+      padding: 12px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 25px;
+      margin-top: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 18px rgba(255, 92, 141, 0.45);
+    }
+
+    #wrappedButton:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 24px rgba(255, 179, 71, 0.65);
+    }
+
     /* Новый класс для пульсирующей надписи */
     .pulsing-text {
       animation: pulse 2s infinite;
@@ -200,6 +219,17 @@
           >
           <div class="tooltip pulse pulsing-text">
             Фото сквозь время и на всю жизнь...
+          </div>
+        </div>
+        <div class="button-wrapper">
+          <a
+            href="wrapped.html"
+            id="wrappedButton"
+            class="main-button pulse"
+            >✨ Наши итоги 2026</a
+          >
+          <div class="tooltip pulse pulsing-text">
+            Главные моменты и свидания года 🎄
           </div>
         </div>
       </div>

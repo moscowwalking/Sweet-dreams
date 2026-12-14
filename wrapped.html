@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Sweet Dreams — Итоги 2026 года ✨</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#1a0b2e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <link rel="apple-touch-icon" href="image/apple-touch-icon.png" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0f0718;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        color: #fff;
+      }
+
+      .wrapped-backdrop {
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255, 105, 180, 0.25), transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.25), transparent 50%),
+          #0f0718;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .story-shell {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        max-width: 460px;
+        max-height: 860px;
+        overflow: hidden;
+        background: #1a0b2e;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      }
+
+      @media (min-width: 520px) {
+        .story-shell {
+          height: 92vh;
+          border-radius: 26px;
+          border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+      }
+
+      .snow-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+        overflow: hidden;
+      }
+
+      .flake {
+        position: absolute;
+        top: -20px;
+        color: rgba(255, 255, 255, 0.7);
+        animation: snowfall linear infinite;
+      }
+
+      @keyframes snowfall {
+        to {
+          transform: translateY(105vh) rotate(360deg);
+        }
+      }
+
+      .story-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        padding: calc(env(safe-area-inset-top, 10px) + 10px) 14px 12px;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.55),
+          rgba(0, 0, 0, 0)
+        );
+      }
+
+      .progress-row {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+
+      .progress-track {
+        flex: 1;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: #fff;
+        border-radius: 999px;
+        transition: width 0.2s linear;
+      }
+
+      .progress-track.done .progress-fill {
+        width: 100%;
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(10px);
+        padding: 5px 11px;
+        border-radius: 999px;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        font-size: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        text-decoration: none;
+      }
+
+      .slides-stage {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: calc(env(safe-area-inset-top, 10px) + 74px) 22px
+          calc(env(safe-area-inset-bottom, 16px) + 24px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.97);
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+
+      .slide.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: scale(1);
+      }
+
+      .bg-cover {
+        background: linear-gradient(155deg, #2d0b45 0%, #6b1457 50%, #ff5c8d 100%);
+      }
+
+      .bg-numbers {
+        background: linear-gradient(155deg, #12103b 0%, #3a1c71 52%, #d76d77 100%);
+      }
+
+      .bg-rhythm {
+        background: linear-gradient(155deg, #0f2027 0%, #203a43 50%, #4b134f 100%);
+      }
+
+      .bg-geo {
+        background: linear-gradient(155deg, #0b3954 0%, #087e8b 52%, #ff5a5f 100%);
+      }
+
+      .bg-winter {
+        background: linear-gradient(155deg, #16222a 0%, #3a6073 55%, #89b0d1 100%);
+      }
+
+      .bg-spring {
+        background: linear-gradient(155deg, #2b5876 0%, #8e44ad 52%, #ff85a2 100%);
+      }
+
+      .bg-summer {
+        background: linear-gradient(155deg, #c31432 0%, #f12711 45%, #f5af19 100%);
+      }
+
+      .bg-autumn {
+        background: linear-gradient(155deg, #3c1053 0%, #ad5389 50%, #ff7e5f 100%);
+      }
+
+      .bg-finale {
+        background: linear-gradient(155deg, #1b0b33 0%, #8e1b5b 52%, #ffb347 100%);
+      }
+
+      .slide-kicker {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 12px;
+      }
+
+      .slide-title {
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 14px;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+      }
+
+      .slide-subtitle {
+        font-size: 16px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 340px;
+      }
+
+      .big-stat-card {
+        margin-top: 22px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 22px;
+        padding: 18px 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .stat-box {
+        background: rgba(0, 0, 0, 0.18);
+        border-radius: 16px;
+        padding: 14px 10px;
+      }
+
+      .stat-box.wide {
+        grid-column: span 2;
+      }
+
+      .stat-num {
+        font-size: 30px;
+        font-weight: 800;
+        color: #fff;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.82);
+        margin-top: 4px;
+      }
+
+      .months-chart {
+        width: 100%;
+        margin-top: 20px;
+        background: rgba(0, 0, 0, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 20px;
+        padding: 16px 12px 12px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 5px;
+        height: 200px;
+      }
+
+      .month-col {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 5px;
+      }
+
+      .month-val {
+        font-size: 10px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .month-bar {
+        width: 100%;
+        border-radius: 6px 6px 2px 2px;
+        background: rgba(255, 255, 255, 0.45);
+        min-height: 4px;
+        transition: height 0.6s ease;
+      }
+
+      .month-col.peak .month-bar {
+        background: linear-gradient(180deg, #ffd166, #ff5c8d);
+        box-shadow: 0 0 14px rgba(255, 209, 102, 0.65);
+      }
+
+      .month-name {
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .season-grid {
+        width: 100%;
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .season-card {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        aspect-ratio: 4 / 5;
+      }
+
+      .season-card.single {
+        grid-column: span 2;
+        aspect-ratio: 4 / 4.3;
+        max-height: 360px;
+        margin: 0 auto;
+        width: 82%;
+      }
+
+      .season-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .season-card-meta {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 24px 10px 10px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+        text-align: left;
+      }
+
+      .season-card-date {
+        font-size: 11px;
+        font-weight: 700;
+        color: #ffd1e3;
+      }
+
+      .season-card-caption {
+        font-size: 12px;
+        line-height: 1.3;
+        color: #fff;
+        margin-top: 2px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .cta-stack {
+        width: 100%;
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: relative;
+        z-index: 25;
+      }
+
+      .cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 16px;
+        border: none;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.15s ease;
+      }
+
+      .cta-btn:active {
+        transform: scale(0.97);
+      }
+
+      .cta-primary {
+        background: #fff;
+        color: #3a0d3c;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      }
+
+      .cta-secondary {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+      }
+
+      .tap-zone {
+        position: absolute;
+        top: 72px;
+        bottom: 0;
+        width: 30%;
+        z-index: 18;
+      }
+
+      .tap-prev {
+        left: 0;
+      }
+
+      .tap-next {
+        right: 0;
+      }
+
+      .loading-state {
+        position: absolute;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: linear-gradient(155deg, #2d0b45 0%, #6b1457 100%);
+      }
+
+      .spinner {
+        width: 38px;
+        height: 38px;
+        border: 3px solid rgba(255, 255, 255, 0.25);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapped-backdrop">
+      <div class="story-shell" id="storyShell">
+        <div class="snow-layer" id="snowLayer"></div>
+
+        <div class="loading-state" id="loadingState">
+          <div class="spinner"></div>
+          <div style="font-size: 15px; opacity: 0.9">
+            Собираем ваши воспоминания 2026 года... ✨
+          </div>
+        </div>
+
+        <header class="story-header">
+          <div class="progress-row" id="progressRow"></div>
+          <div class="header-controls">
+            <div class="brand-pill">✨ Sweet Dreams Wrapped 2026</div>
+            <div class="top-actions">
+              <button
+                class="icon-btn"
+                id="pauseBtn"
+                type="button"
+                title="Пауза"
+              >
+                ⏸
+              </button>
+              <a class="icon-btn" href="index.html" title="Закрыть">✕</a>
+            </div>
+          </div>
+        </header>
+
+        <div class="tap-zone tap-prev" id="tapPrev"></div>
+        <div class="tap-zone tap-next" id="tapNext"></div>
+
+        <main class="slides-stage" id="slidesStage"></main>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        getDocs,
+      } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyACf9FK-WZUDfJKgD47LOg7UK6-QsJlxDA",
+        authDomain: "walking-98102.firebaseapp.com",
+        projectId: "walking-98102",
+        storageBucket: "walking-98102.firebasestorage.app",
+        messagingSenderId: "1074232422683",
+        appId: "1:1074232422683:web:24bad34fe39453282863be",
+        measurementId: "G-SHCJ69NQ6N",
+      };
+
+      const MONTH_SHORT = [
+        "Янв",
+        "Фев",
+        "Мар",
+        "Апр",
+        "Май",
+        "Июн",
+        "Июл",
+        "Авг",
+        "Сен",
+        "Окт",
+        "Ноя",
+        "Дек",
+      ];
+
+      const MONTH_FULL = [
+        "Январе",
+        "Феврале",
+        "Марте",
+        "Апреле",
+        "Мае",
+        "Июне",
+        "Июле",
+        "Августе",
+        "Сентябре",
+        "Октябре",
+        "Ноябре",
+        "Декабре",
+      ];
+
+      const MONTH_NOMINATIVE = [
+        "Январь",
+        "Февраль",
+        "Март",
+        "Апрель",
+        "Май",
+        "Июнь",
+        "Июль",
+        "Август",
+        "Сентябрь",
+        "Октябрь",
+        "Ноябрь",
+        "Декабрь",
+      ];
+
+      function parseDateValue(value) {
+        if (!value) return null;
+        if (typeof value === "number") {
+          const d = new Date(value);
+          if (!isNaN(d.getTime())) return d;
+        }
+        const str = String(value).trim();
+        if (!str) return null;
+        const parts = str.split(".");
+        if (parts.length === 3) {
+          const day = parseInt(parts[0], 10);
+          const month = parseInt(parts[1], 10) - 1;
+          let year = parseInt(parts[2], 10);
+          if (year < 100) year += 2000;
+          const d = new Date(year, month, day);
+          if (!isNaN(d.getTime())) return d;
+        }
+        const iso = new Date(str);
+        return isNaN(iso.getTime()) ? null : iso;
+      }
+
+      function resolvePlaceDate(raw) {
+        return (
+          parseDateValue(raw.exifDate) ||
+          parseDateValue(raw.timestamp) ||
+          (Array.isArray(raw.photos) && raw.photos[0]
+            ? parseDateValue(raw.photos[0].date)
+            : null) ||
+          new Date()
+        );
+      }
+
+      function formatRuDate(date) {
+        return `${date.getDate()} ${MONTH_SHORT[date.getMonth()].toLowerCase()} ${date.getFullYear()}`;
+      }
+
+      function haversineKm(c1, c2) {
+        const toRad = (v) => (v * Math.PI) / 180;
+        const R = 6371;
+        const dLat = toRad(c2[0] - c1[0]);
+        const dLon = toRad(c2[1] - c1[1]);
+        const a =
+          Math.sin(dLat / 2) ** 2 +
+          Math.cos(toRad(c1[0])) *
+            Math.cos(toRad(c2[0])) *
+            Math.sin(dLon / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function escapeHtml(text) {
+        return String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function normalizePlaces(rawList) {
+        const list = [];
+        for (const raw of rawList || []) {
+          if (!Array.isArray(raw.coords) || raw.coords.length < 2) continue;
+          const lat = Number(raw.coords[0]);
+          const lng = Number(raw.coords[1]);
+          if (isNaN(lat) || isNaN(lng)) continue;
+          const date = resolvePlaceDate(raw);
+          const photos =
+            Array.isArray(raw.photos) && raw.photos.length > 0
+              ? raw.photos
+              : raw.origUrl || raw.thumbUrl
+                ? [
+                    {
+                      origUrl: raw.origUrl,
+                      thumbUrl: raw.thumbUrl,
+                      caption: raw.caption || raw.description || "",
+                      date: raw.exifDate,
+                    },
+                  ]
+                : [];
+          if (photos.length === 0) continue;
+          const firstPhoto = photos[0];
+          list.push({
+            id: raw.id,
+            coords: [lat, lng],
+            date,
+            year: date.getFullYear(),
+            month: date.getMonth(),
+            caption: (
+              firstPhoto.caption ||
+              raw.description ||
+              "Тёплое воспоминание"
+            ).trim(),
+            thumbUrl: firstPhoto.thumbUrl || firstPhoto.origUrl,
+            origUrl: firstPhoto.origUrl || firstPhoto.thumbUrl,
+            photosCount: photos.length,
+          });
+        }
+        return list.sort((a, b) => a.date.getTime() - b.date.getTime());
+      }
+
+      async function loadPlaces() {
+        try {
+          const app = initializeApp(firebaseConfig);
+          const db = getFirestore(app);
+          const snap = await getDocs(collection(db, "places"));
+          const raw = snap.docs.map((doc) => doc.data());
+          if (raw.length > 0) return normalizePlaces(raw);
+        } catch (err) {
+          console.warn("Firestore direct load fallback:", err);
+        }
+
+        try {
+          const cached = localStorage.getItem("places_cache_v4");
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return normalizePlaces(parsed);
+            }
+          }
+        } catch {}
+
+        const res = await fetch("https://sweet-dreams-f8nc.onrender.com/places");
+        const data = await res.json();
+        return normalizePlaces(data);
+      }
+
+      function pickSpread(items, maxCount = 4) {
+        if (items.length <= maxCount) return items;
+        const result = [];
+        const step = (items.length - 1) / (maxCount - 1);
+        for (let i = 0; i < maxCount; i++) {
+          result.push(items[Math.round(i * step)]);
+        }
+        return result;
+      }
+
+      function buildSeasonCardsHtml(items) {
+        const chosen = pickSpread(items, 4);
+        const singleClass = chosen.length === 1 ? "single" : "";
+        return `
+          <div class="season-grid">
+            ${chosen
+              .map(
+                (item) => `
+              <div class="season-card ${singleClass}">
+                <img src="${escapeHtml(item.thumbUrl)}" alt="" loading="lazy" />
+                <div class="season-card-meta">
+                  <div class="season-card-date">${formatRuDate(item.date)}</div>
+                  <div class="season-card-caption">${escapeHtml(item.caption)}</div>
+                </div>
+              </div>
+            `,
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function buildSlidesData(allPlaces) {
+        const places2026 = allPlaces.filter((p) => p.year === 2026);
+        const target = places2026.length > 0 ? places2026 : allPlaces;
+
+        const relationshipStart = new Date(2025, 7, 23);
+        const now = new Date();
+        const daysTogether = Math.max(
+          1,
+          Math.round((now - relationshipStart) / (1000 * 60 * 60 * 24)) + 1,
+        );
+
+        const monthCounts = Array(12).fill(0);
+        let photos2026Count = 0;
+        for (const p of target) {
+          monthCounts[p.month]++;
+          photos2026Count += p.photosCount;
+        }
+
+        let peakMonthIdx = 0;
+        for (let i = 1; i < 12; i++) {
+          if (monthCounts[i] > monthCounts[peakMonthIdx]) peakMonthIdx = i;
+        }
+        const activeMonths = monthCounts.filter((c) => c > 0).length;
+
+        let maxDistKm = 0;
+        for (let i = 0; i < target.length; i++) {
+          for (let j = i + 1; j < target.length; j++) {
+            const d = haversineKm(target[i].coords, target[j].coords);
+            if (d > maxDistKm) maxDistKm = d;
+          }
+        }
+        const roundedKm = Math.round(maxDistKm);
+
+        const winter = target.filter(
+          (p) => p.month === 0 || p.month === 1 || p.month === 11,
+        );
+        const spring = target.filter((p) => p.month >= 2 && p.month <= 4);
+        const summer = target.filter((p) => p.month >= 5 && p.month <= 7);
+        const autumn = target.filter((p) => p.month >= 8 && p.month <= 10);
+
+        const slides = [
+          {
+            bg: "bg-cover",
+            html: `
+              <div class="slide-kicker">Sweet Dreams • 2026</div>
+              <h1 class="slide-title">Ваш первый полный год вместе ✨</h1>
+              <p class="slide-subtitle">
+                Мы собрали ваши свидания, поездки и тёплые моменты 2026 года в одну маленькую историю.
+              </p>
+              <div class="big-stat-card">
+                <div class="stat-box wide">
+                  <div class="stat-num">${daysTogether}</div>
+                  <div class="stat-label">дней вместе с 23 августа 2025 ❤️</div>
+                </div>
+              </div>
+            `,
+          },
+          {
+            bg: "bg-numbers",
+            html: `
+              <div class="slide-kicker">2026 в цифрах</div>
+              <h2 class="slide-title">Столько моментов вы сохранили 📸</h2>
+              <div class="big-stat-card">
+                <div class="stat-box">
+                  <div class="stat-num">${target.length}</div>
+                  <div class="stat-label">новых мест в 2026</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">${photos2026Count}</div>
+                  <div class="stat-label">фотографий года</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">${activeMonths}</div>
+                  <div class="stat-label">месяцев с фото</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">${allPlaces.length}</div>
+                  <div class="stat-label">всего точек на карте</div>
+                </div>
+              </div>
+            `,
+          },
+          {
+            bg: "bg-rhythm",
+            html: `
+              <div class="slide-kicker">Ритм года</div>
+              <h2 class="slide-title">${MONTH_NOMINATIVE[peakMonthIdx]} стал самым ярким! 🔥</h2>
+              <p class="slide-subtitle">
+                В ${MONTH_FULL[peakMonthIdx]} на карте появилось сразу <b>${monthCounts[peakMonthIdx]}</b> воспоминаний.
+              </p>
+              <div class="months-chart">
+                ${monthCounts
+                  .map((cnt, idx) => {
+                    const maxVal = Math.max(...monthCounts, 1);
+                    const pct = Math.max(4, Math.round((cnt / maxVal) * 100));
+                    const isPeak = idx === peakMonthIdx && cnt > 0;
+                    return `
+                    <div class="month-col ${isPeak ? "peak" : ""}">
+                      <div class="month-val">${cnt > 0 ? cnt : ""}</div>
+                      <div class="month-bar" style="height: ${cnt > 0 ? pct : 3}%"></div>
+                      <div class="month-name">${MONTH_SHORT[idx]}</div>
+                    </div>
+                  `;
+                  })
+                  .join("")}
+              </div>
+            `,
+          },
+          {
+            bg: "bg-geo",
+            html: `
+              <div class="slide-kicker">География любви</div>
+              <h2 class="slide-title">${roundedKm > 0 ? `${roundedKm} км` : "Весь мир рядом"} 🗺️</h2>
+              <p class="slide-subtitle">
+                ${
+                  roundedKm > 50
+                    ? "Именно столько километров разделяют две самые дальние точки ваших прогулок и поездок в 2026 году."
+                    : "Ваши любимые маршруты в этом году складывались в уютную карту рядом."
+                }
+              </p>
+              <div class="big-stat-card">
+                <div class="stat-box wide">
+                  <div class="stat-num">${target[0] ? formatRuDate(target[0].date) : "2026"}</div>
+                  <div class="stat-label">первое воспоминание года: «${escapeHtml(target[0]?.caption || "")}»</div>
+                </div>
+              </div>
+            `,
+          },
+        ];
+
+        const seasons = [
+          {
+            list: winter,
+            bg: "bg-winter",
+            kicker: "Зима 2026 ❄️",
+            title: "Зимняя сказка",
+            subtitle: "Снежные прогулки, уют и начало года вдвоём.",
+          },
+          {
+            list: spring,
+            bg: "bg-spring",
+            kicker: "Весна 2026 🌸",
+            title: "Весеннее тепло",
+            subtitle: "Первое солнце, долгие вечера и новые места.",
+          },
+          {
+            list: summer,
+            bg: "bg-summer",
+            kicker: "Лето 2026 ☀️",
+            title: "Летние истории",
+            subtitle: "Тёплые дни, путешествия и ваша первая годовщина.",
+          },
+          {
+            list: autumn,
+            bg: "bg-autumn",
+            kicker: "Осень 2026 🍂",
+            title: "Золотая осень",
+            subtitle: "Самые уютные кадры уходящего года.",
+          },
+        ];
+
+        for (const s of seasons) {
+          if (s.list.length > 0) {
+            slides.push({
+              bg: s.bg,
+              html: `
+                <div class="slide-kicker">${s.kicker} • ${s.list.length} фото</div>
+                <h2 class="slide-title">${s.title}</h2>
+                <p class="slide-subtitle">${s.subtitle}</p>
+                ${buildSeasonCardsHtml(s.list)}
+              `,
+            });
+          }
+        }
+
+        slides.push({
+          bg: "bg-finale",
+          html: `
+            <div class="slide-kicker">С наступающим 2027! 🎄</div>
+            <h1 class="slide-title">Дальше — ещё больше! ❤️</h1>
+            <p class="slide-subtitle">
+              Спасибо за каждый день, прогулку и фотографию в 2026 году. Пусть впереди будет море новых точек на нашей карте.
+            </p>
+            <div class="cta-stack">
+              <a href="memories.html" class="cta-btn cta-primary">🗺️ Открыть карту воспоминаний</a>
+              <button type="button" class="cta-btn cta-secondary" id="restartBtn">🔄 Пересмотреть итоги</button>
+              <a href="index.html" class="cta-btn cta-secondary">🏠 На главную</a>
+            </div>
+          `,
+        });
+
+        return slides;
+      }
+
+      function initSnow() {
+        const layer = document.getElementById("snowLayer");
+        const symbols = ["❄️", "✨", "•"];
+        for (let i = 0; i < 18; i++) {
+          const el = document.createElement("div");
+          el.className = "flake";
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = `${Math.random() * 100}%`;
+          el.style.fontSize = `${10 + Math.random() * 10}px`;
+          el.style.opacity = `${0.3 + Math.random() * 0.5}`;
+          el.style.animationDuration = `${6 + Math.random() * 7}s`;
+          el.style.animationDelay = `${-Math.random() * 10}s`;
+          layer.appendChild(el);
+        }
+      }
+
+      async function bootstrap() {
+        initSnow();
+        const places = await loadPlaces();
+        const slidesData = buildSlidesData(places);
+
+        const progressRow = document.getElementById("progressRow");
+        const slidesStage = document.getElementById("slidesStage");
+        const pauseBtn = document.getElementById("pauseBtn");
+        const loadingState = document.getElementById("loadingState");
+
+        progressRow.innerHTML = slidesData
+          .map(
+            () =>
+              `<div class="progress-track"><div class="progress-fill"></div></div>`,
+          )
+          .join("");
+
+        slidesStage.innerHTML = slidesData
+          .map((s) => `<section class="slide ${s.bg}">${s.html}</section>`)
+          .join("");
+
+        const tracks = [...progressRow.querySelectorAll(".progress-track")];
+        const fills = [...progressRow.querySelectorAll(".progress-fill")];
+        const slideEls = [...slidesStage.querySelectorAll(".slide")];
+
+        let currentIdx = 0;
+        let isPaused = false;
+        let elapsed = 0;
+        const SLIDE_DURATION = 9000;
+        let lastTick = performance.now();
+
+        function showSlide(idx) {
+          currentIdx = Math.max(0, Math.min(slidesData.length - 1, idx));
+          elapsed = 0;
+
+          slideEls.forEach((el, i) => {
+            el.classList.toggle("active", i === currentIdx);
+          });
+
+          tracks.forEach((t, i) => {
+            t.classList.toggle("done", i < currentIdx);
+            fills[i].style.width = i < currentIdx ? "100%" : "0%";
+          });
+        }
+
+        function nextSlide() {
+          if (currentIdx < slidesData.length - 1) {
+            showSlide(currentIdx + 1);
+          } else {
+            isPaused = true;
+            pauseBtn.textContent = "▶";
+            fills[currentIdx].style.width = "100%";
+          }
+        }
+
+        function prevSlide() {
+          showSlide(currentIdx > 0 ? currentIdx - 1 : 0);
+        }
+
+        function tick(now) {
+          const dt = now - lastTick;
+          lastTick = now;
+          if (!isPaused && currentIdx < slidesData.length - 1) {
+            elapsed += dt;
+            const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+            fills[currentIdx].style.width = `${pct}%`;
+            if (elapsed >= SLIDE_DURATION) {
+              nextSlide();
+            }
+          } else if (!isPaused && currentIdx === slidesData.length - 1) {
+            fills[currentIdx].style.width = "100%";
+          }
+          requestAnimationFrame(tick);
+        }
+
+        document.getElementById("tapNext").addEventListener("click", nextSlide);
+        document.getElementById("tapPrev").addEventListener("click", prevSlide);
+
+        pauseBtn.addEventListener("click", () => {
+          isPaused = !isPaused;
+          pauseBtn.textContent = isPaused ? "▶" : "⏸";
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === " ") nextSlide();
+          if (e.key === "ArrowLeft") prevSlide();
+        });
+
+        let touchStartX = 0;
+        const shell = document.getElementById("storyShell");
+        shell.addEventListener("touchstart", (e) => {
+          touchStartX = e.touches[0].clientX;
+        });
+        shell.addEventListener("touchend", (e) => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 45) {
+            if (dx < 0) nextSlide();
+            else prevSlide();
+          }
+        });
+
+        document
+          .getElementById("restartBtn")
+          ?.addEventListener("click", () => {
+            isPaused = false;
+            pauseBtn.textContent = "⏸";
+            showSlide(0);
+          });
+
+        showSlide(0);
+        loadingState.style.display = "none";
+        lastTick = performance.now();
+        requestAnimationFrame(tick);
+      }
+
+      bootstrap().catch((err) => {
+        console.error(err);
+        document.getElementById("loadingState").innerHTML = `
+          <div style="padding: 24px; text-align: center;">
+            <p style="margin-bottom: 16px;">Не удалось загрузить итоги 😔</p>
+            <a href="index.html" class="cta-btn cta-primary">Вернуться на главную</a>
+          </div>
+        `;
+      });
+    </script>
+  </body>
+</html>
