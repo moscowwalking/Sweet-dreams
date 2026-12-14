@@ -40,6 +40,35 @@
       box-shadow: 0 0 20px rgba(255, 182, 193, 0.8);
     }
 
+    #wrappedButton {
+      background: linear-gradient(
+        135deg,
+        #ffe6f0 0%,
+        #ffc9df 55%,
+        #ffe8c2 100%
+      );
+      color: #6b1840;
+      font-size: 1.05em;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 12px 28px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 25px;
+      margin-top: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow:
+        0 6px 20px rgba(255, 182, 193, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    #wrappedButton:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 8px 26px rgba(255, 182, 193, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
     /* Новый класс для пульсирующей надписи */
     .pulsing-text {
       animation: pulse 2s infinite;
@@ -202,6 +231,14 @@
             Фото сквозь время и на всю жизнь...
           </div>
         </div>
+        <div class="button-wrapper" id="wrappedWrapper" style="display: none">
+          <a
+            href="wrapped.html"
+            id="wrappedButton"
+            class="main-button pulse"
+            >✨ Наши итоги 2026</a
+          >
+        </div>
       </div>
     </div>
 
@@ -314,5 +351,22 @@
     </script>
 
     <script src="script.js"></script>
+    <script>
+      (function () {
+        const unlockAt = new Date("2027-01-01T00:00:00+03:00").getTime();
+        const params = new URLSearchParams(window.location.search);
+        const isPreview = params.get("preview") === "2026";
+        const wrapper = document.getElementById("wrappedWrapper");
+        const btn = document.getElementById("wrappedButton");
+        if (!wrapper) return;
+
+        if (Date.now() >= unlockAt || isPreview) {
+          wrapper.style.display = "flex";
+          if (isPreview && btn) {
+            btn.href = "wrapped.html?preview=2026";
+          }
+        }
+      })();
+    </script>
   </body>
 </html>
