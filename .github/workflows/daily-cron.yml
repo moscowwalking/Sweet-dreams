@@ -1,10 +1,6 @@
 name: Daily Push Notifications Cron
 
 on:
-  schedule:
-    # 06:25 UTC = 09:25 МСК
-    # Некруглые минуты (25) предотвращают попадание в общую очередь GitHub Actions в начале часа
-    - cron: '25 6 * * *'
   workflow_dispatch: # Кнопка ручного запуска в Actions для проверки в любое время
 
 jobs:
