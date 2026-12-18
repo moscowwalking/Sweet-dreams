@@ -844,6 +844,14 @@
             <div class="top-actions">
               <button
                 class="icon-btn"
+                id="soundBtn"
+                type="button"
+                title="Звук"
+              >
+                🔊
+              </button>
+              <button
+                class="icon-btn"
                 id="pauseBtn"
                 type="button"
                 title="Пауза"
@@ -1489,7 +1497,144 @@
         updateCountdown();
       }
 
+      let nyAudioCtx = null;
+      let nyLoopTimer = null;
+      let isNySoundEnabled = true;
+      let isNySoundStarted = false;
+
+      function playBellNote(ctx, freq, startTime, duration, volume = 0.08) {
+        const harmonics = [
+          { mult: 1, amp: 1 },
+          { mult: 2, amp: 0.35 },
+          { mult: 3, amp: 0.1 },
+        ];
+
+        for (const h of harmonics) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq * h.mult, startTime);
+
+          const peak = volume * h.amp;
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(peak, startTime + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        }
+      }
+
+      function scheduleJingleLoop() {
+        if (!nyAudioCtx || !isNySoundEnabled || document.hidden) return;
+        const now = nyAudioCtx.currentTime;
+        const notes = [
+          { f: 659.25, t: 0.0, d: 0.32 },
+          { f: 659.25, t: 0.24, d: 0.32 },
+          { f: 659.25, t: 0.48, d: 0.55 },
+          { f: 659.25, t: 0.96, d: 0.32 },
+          { f: 659.25, t: 1.2, d: 0.32 },
+          { f: 659.25, t: 1.44, d: 0.55 },
+          { f: 659.25, t: 1.92, d: 0.32 },
+          { f: 783.99, t: 2.16, d: 0.32 },
+          { f: 523.25, t: 2.4, d: 0.42 },
+          { f: 587.33, t: 2.74, d: 0.28 },
+          { f: 659.25, t: 3.0, d: 0.85 },
+          { f: 698.46, t: 3.84, d: 0.32 },
+          { f: 698.46, t: 4.08, d: 0.32 },
+          { f: 698.46, t: 4.32, d: 0.4 },
+          { f: 698.46, t: 4.62, d: 0.26 },
+          { f: 698.46, t: 4.84, d: 0.32 },
+          { f: 659.25, t: 5.08, d: 0.32 },
+          { f: 659.25, t: 5.32, d: 0.32 },
+          { f: 659.25, t: 5.56, d: 0.26 },
+          { f: 659.25, t: 5.76, d: 0.26 },
+          { f: 659.25, t: 5.96, d: 0.32 },
+          { f: 587.33, t: 6.2, d: 0.32 },
+          { f: 587.33, t: 6.44, d: 0.32 },
+          { f: 659.25, t: 6.68, d: 0.32 },
+          { f: 587.33, t: 6.94, d: 0.55 },
+          { f: 783.99, t: 7.42, d: 0.9 },
+        ];
+        for (const n of notes) {
+          playBellNote(nyAudioCtx, n.f, now + n.t, n.d, 0.08);
+        }
+      }
+
+      function startNewYearBells() {
+        if (!isNySoundEnabled) return;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!nyAudioCtx) {
+          nyAudioCtx = new AudioCtor();
+        }
+        if (nyAudioCtx.state === "suspended") {
+          nyAudioCtx.resume().catch(() => {});
+        }
+        if (!isNySoundStarted) {
+          isNySoundStarted = true;
+          scheduleJingleLoop();
+          nyLoopTimer = setInterval(() => {
+            if (isNySoundEnabled && !document.hidden) {
+              scheduleJingleLoop();
+            }
+          }, 8200);
+        }
+      }
+
+      function stopNewYearBells() {
+        isNySoundStarted = false;
+        if (nyLoopTimer) {
+          clearInterval(nyLoopTimer);
+          nyLoopTimer = null;
+        }
+        if (nyAudioCtx) {
+          nyAudioCtx.close().catch(() => {});
+          nyAudioCtx = null;
+        }
+      }
+
+      function initNewYearSoundControls() {
+        const soundBtn = document.getElementById("soundBtn");
+        if (!soundBtn) return;
+
+        const unlock = () => {
+          if (isNySoundEnabled) {
+            startNewYearBells();
+          }
+          document.removeEventListener("pointerdown", unlock);
+          document.removeEventListener("keydown", unlock);
+        };
+
+        document.addEventListener("pointerdown", unlock, { passive: true });
+        document.addEventListener("keydown", unlock);
+
+        soundBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          isNySoundEnabled = !isNySoundEnabled;
+          soundBtn.textContent = isNySoundEnabled ? "🔊" : "🔇";
+          if (isNySoundEnabled) {
+            startNewYearBells();
+          } else {
+            stopNewYearBells();
+          }
+        });
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            stopNewYearBells();
+          } else if (isNySoundEnabled) {
+            startNewYearBells();
+          }
+        });
+
+        window.addEventListener("pagehide", stopNewYearBells);
+      }
+
       async function startWrapped() {
+        initNewYearSoundControls();
         const places = await loadPlaces();
         const slidesData = buildSlidesData(places);
 
